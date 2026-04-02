@@ -103,7 +103,7 @@ func runRotateSecretKey(
 	})
 
 	if err := action.SecretKeyRotate(ctx, action.SecretKeyRotateOptions{
-		ChartDirPath:      chartPath,
+		Chart:             chartPath,
 		SecretValuesFiles: secretValuesPaths,
 		SecretWorkDir:     giterminismManager.ProjectDir(),
 	}); err != nil {
