@@ -41,7 +41,6 @@ var cmdData struct {
 	ShowInsignificantDiffs bool
 	ShowSensitiveDiffs     bool
 	ShowVerboseCRDDiffs    bool
-	ShowVerboseDiffs       bool
 }
 
 var commonCmdData common.CmdData
@@ -182,7 +181,6 @@ werf plan --repo registry.mydomain.com/web --env production`,
 	common.SetupReleaseLabel(&commonCmdData, cmd)
 	common.SetupReleaseStorageDriver(&commonCmdData, cmd)
 	common.SetupReleaseStorageSQLConnection(&commonCmdData, cmd)
-	common.SetupReleasesHistoryMax(&commonCmdData, cmd) // TODO(3.0): remove this, useless
 	common.SetupSetDockerConfigJsonValue(&commonCmdData, cmd)
 	common.SetupTemplatesAllowDNS(&commonCmdData, cmd)
 	common.StubSetupHooksStatusProgressPeriod(&commonCmdData, cmd)
@@ -194,9 +192,6 @@ werf plan --repo registry.mydomain.com/web --env production`,
 	cmd.Flags().BoolVarP(&cmdData.ShowInsignificantDiffs, "show-insignificant-diffs", "", util.GetBoolEnvironmentDefaultFalse("WERF_SHOW_INSIGNIFICANT_DIFFS"), "Show insignificant diff lines ($WERF_SHOW_INSIGNIFICANT_DIFFS by default)")
 	cmd.Flags().BoolVarP(&cmdData.ShowSensitiveDiffs, "show-sensitive-diffs", "", util.GetBoolEnvironmentDefaultFalse("WERF_SHOW_SENSITIVE_DIFFS"), "Show sensitive diff lines ($WERF_SHOW_SENSITIVE_DIFFS by default)")
 	cmd.Flags().BoolVarP(&cmdData.ShowVerboseCRDDiffs, "show-verbose-crd-diffs", "", util.GetBoolEnvironmentDefaultFalse("WERF_SHOW_VERBOSE_CRD_DIFFS"), "Show verbose CRD diff lines ($WERF_SHOW_VERBOSE_CRD_DIFFS by default)")
-	// TODO(major): get rid?
-	cmd.Flags().BoolVarP(&cmdData.ShowVerboseDiffs, "show-verbose-diffs", "", util.GetBoolEnvironmentDefaultTrue("WERF_SHOW_VERBOSE_DIFFS"), "Show verbose diff lines ($WERF_SHOW_VERBOSE_DIFFS by default)")
-
 	cmd.Flags().StringVarP(&cmdData.PlanArtifactPath, "save-plan", "", os.Getenv("WERF_SAVE_PLAN_PATH"), "Save the gzip-compressed JSON install plan to the specified file")
 	cmd.Flags().StringVarP(&cmdData.ShowPlanArtifactPath, "show-plan", "", os.Getenv("WERF_SHOW_PLAN_PATH"), "Show plan artifact planned changes")
 
@@ -279,7 +274,6 @@ func run(
 			ResourceDiffOptions: nelmcommon.ResourceDiffOptions{
 				DiffContextLines:       cmdData.DiffContextLines,
 				ShowVerboseCRDDiffs:    cmdData.ShowVerboseCRDDiffs,
-				ShowVerboseDiffs:       cmdData.ShowVerboseDiffs,
 				ShowSensitiveDiffs:     cmdData.ShowSensitiveDiffs,
 				ShowInsignificantDiffs: cmdData.ShowInsignificantDiffs,
 			},
@@ -533,7 +527,6 @@ func run(
 		ResourceDiffOptions: nelmcommon.ResourceDiffOptions{
 			DiffContextLines:       cmdData.DiffContextLines,
 			ShowVerboseCRDDiffs:    cmdData.ShowVerboseCRDDiffs,
-			ShowVerboseDiffs:       cmdData.ShowVerboseDiffs,
 			ShowSensitiveDiffs:     cmdData.ShowSensitiveDiffs,
 			ShowInsignificantDiffs: cmdData.ShowInsignificantDiffs,
 		},
