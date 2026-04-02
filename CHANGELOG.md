@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.65.3](https://github.com/werf/werf/compare/v2.65.2...v2.65.3) (2026-04-02)
+
+
+### Bug Fixes
+
+* **build:** push custom tags to final repo during multiplatform builds ([a402ac6](https://github.com/werf/werf/commit/a402ac63d42ac92f7d9870ceca559bfce93fa937))
+* make kube initialization lazy for commands that don't need eager kube client ([#7440](https://github.com/werf/werf/issues/7440)) ([98028f2](https://github.com/werf/werf/commit/98028f28ce629da894a8bad00a5cbe96ca2bceb7))
+
 ## [2.65.2](https://github.com/werf/werf/compare/v2.65.1...v2.65.2) (2026-04-01)
 
 
