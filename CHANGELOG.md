@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.0.0](https://github.com/werf/werf/compare/v2.65.2...v3.0.0) (2026-04-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* The artifact directive is no longer supported. Use image with final: false instead.
+
+### Features
+
+* **config:** unify from directive for stapel images ([bdfe326](https://github.com/werf/werf/commit/bdfe32696e7499e5803945e5714eae64852f716b))
+
+
+### Bug Fixes
+
+* **build:** push custom tags to final repo during multiplatform builds ([a402ac6](https://github.com/werf/werf/commit/a402ac63d42ac92f7d9870ceca559bfce93fa937))
+* make kube initialization lazy for commands that don't need eager kube client ([#7440](https://github.com/werf/werf/issues/7440)) ([98028f2](https://github.com/werf/werf/commit/98028f28ce629da894a8bad00a5cbe96ca2bceb7))
+* **test:** remove unnamed image test left over after nameless image support removal ([737e78a](https://github.com/werf/werf/commit/737e78aa1293db0abeb298fb22e79c891e8dd3d2))
+
+
+### Code Refactoring
+
+* remove artifact image type ([19dcec4](https://github.com/werf/werf/commit/19dcec4ec5d9c9d5734f41f2237f160a52b2ddad))
+
 ## [2.65.2](https://github.com/werf/werf/compare/v2.65.1...v2.65.2) (2026-04-01)
 
 
