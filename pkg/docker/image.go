@@ -238,6 +238,7 @@ type CliBuildOptions struct {
 
 func CliBuild_LiveOutputWithCustomIn(ctx context.Context, rc io.ReadCloser, cliOpts CliBuildOptions) (string, error) {
 	buildOpts := &commands.BuildOptions{
+		ContextPath:            "-",
 		ExportLoad:             true,
 		DockerfileName:         cliOpts.DockerfileName,
 		Tags:                   cliOpts.Tags,
